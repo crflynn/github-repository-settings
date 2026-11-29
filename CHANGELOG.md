@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0](https://github.com/crflynn/github-repository-settings/compare/v0.3.0...v0.4.0) (2026-11-29)
+
+
+### Features
+
+* **settings:** manage repository labels ([#7](https://github.com/crflynn/github-repository-settings/issues/7)) ([88f5fb9](https://github.com/crflynn/github-repository-settings/commit/88f5fb941dfaa8130257e24cde9c38a5df6b696e))
+
 ## [0.3.0](https://github.com/crflynn/github-repository-settings/compare/v0.2.0...v0.3.0) (2026-11-20)
 
 
