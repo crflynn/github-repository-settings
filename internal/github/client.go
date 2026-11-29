@@ -138,6 +138,11 @@ func (c *Client) Apply(ctx context.Context, desired settings.Settings) error {
 			return fmt.Errorf("webhooks: %w", err)
 		}
 	}
+	if len(desired.Labels) > 0 {
+		if err := c.applyLabels(ctx, desired.Labels); err != nil {
+			return fmt.Errorf("labels: %w", err)
+		}
+	}
 	return nil
 }
 

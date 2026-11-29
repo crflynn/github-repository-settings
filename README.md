@@ -17,7 +17,7 @@ docker run --rm \
   github-repository-settings:local
 ```
 
-`INPUT_TOKEN` must be set in the local environment. It needs repository administration write access; collaborator reconciliation also requires permission to manage repository collaborators.
+`INPUT_TOKEN` must be set in the local environment. It needs repository administration write access; label reconciliation also requires Issues write access, and collaborator reconciliation requires permission to manage repository collaborators.
 
 ## Set up as a GitHub Action
 
@@ -33,6 +33,8 @@ The example uses `pull_request_target` so the token is available for fork pull r
 
 The action reads the settings file from the checked-out workspace, and its `settings-file` input defaults to `.github/repository-settings.yml`. See [`examples/settings/full.yml`](examples/settings/full.yml) for all supported components and review its high-impact settings before use.
 
+When the manifest declares `labels`, grant the token Issues read access for dry-run previews and Issues write access for real applies.
+
 If the manifest uses `webhooks[].secret_env`, create the referenced repository secret and map it in both Action steps' `env` blocks; the example maps `REPOSITORY_SETTINGS_WEBHOOK_SECRET`.
 
 ### Dry-run behavior
@@ -43,13 +45,13 @@ A dry-run still needs read permission for the API endpoints used by the configur
 
 ## Manifest schema
 
-The manifest has optional `repository`, `actions`, `collaborators`, `teams`, `environments`, `rulesets`, `pages`, `autolinks`, `deploy_keys`, `interaction_limits`, `custom_properties`, and `webhooks` sections. Unknown keys and multiple YAML documents are rejected before API calls. Omitted sections and resources remain unchanged; fields omitted within an existing component are preserved where the API supports partial updates.
+The manifest has optional `repository`, `actions`, `collaborators`, `teams`, `environments`, `rulesets`, `pages`, `autolinks`, `deploy_keys`, `interaction_limits`, `custom_properties`, `webhooks`, and `labels` sections. Unknown keys and multiple YAML documents are rejected before API calls. Omitted sections and resources remain unchanged; fields omitted within an existing component are preserved where the API supports partial updates.
 
 For resources that support `state`, `state: absent` declares that the named resource should not exist; applying the manifest removes it. Removing a resource from YAML alone does not delete it: omitted resources remain unchanged. After applying the deletion, you may remove the `state: absent` entry; later runs leave the resource unchanged.
 
 Settings manifests are kept in [`examples/settings/`](examples/settings/), separate from workflow examples in [`examples/workflows/`](examples/workflows/): [`basic.yml`](examples/settings/basic.yml) shows a small configuration, and [`full.yml`](examples/settings/full.yml) demonstrates all supported components. `full.yml` includes high-impact examples such as public visibility, security controls, access grants, and restrictive rulesets. Review every value, replace usernames, team slugs, IDs, custom property names, and the sample deploy key, and provide webhook secrets through environment variables before applying. Interaction limits require a public repository. The test suite decodes each settings manifest in `examples/settings/` against the current schema.
 
-This compact example demonstrates repository and Actions settings plus an autolink:
+This compact example demonstrates repository, Actions, autolink, and label settings:
 ```yaml
 repository:
   description: Managed repository
@@ -80,6 +82,10 @@ autolinks:
   - key_prefix: JIRA-
     url_template: https://issues.example/browse/<num>
     is_alphanumeric: false
+labels:
+  - name: bug
+    color: b60205
+    description: Something is not working
 ```
 
 ### Components
@@ -87,6 +93,7 @@ autolinks:
 - `repository`: supports metadata and behavior fields `description`, `homepage`, `visibility` (`public`, `private`, `internal`), `default_branch`, `is_template`, `has_pull_requests`, `pull_request_creation_policy` (`all` or `collaborators_only`), topics, issue/wiki/project/discussion/download flags, merge methods, auto-merge, branch update/deletion, signoff, and archive status. Security fields include Dependabot security updates, vulnerability alerts, private vulnerability reporting, code security, secret scanning, and secret-scanning push protection. Fields are optional; explicit false and empty topic lists are preserved.
 - `actions`: permissions include `enabled`, `allowed_actions` (`all`, `local_only`, or `selected`), `selected_actions`, and `sha_pinning_required`; workflow defaults include `default_workflow_permissions` (`read` or `write`) and `can_approve_pull_request_reviews`; `fork_pr` controls fork workflow execution, write tokens, secrets/variables, and approval for private repositories; `retention.days` sets artifact and log retention (1–400).
 - `collaborators`: each item requires `username`; `permission` is one of `pull`, `triage`, `push`, `maintain`, or `admin`. `state` defaults to `present`. Set `state: absent` explicitly to remove a collaborator; omission never removes one.
+- `labels`: each item requires a unique `name` (case-insensitive). Present labels require a six-digit hexadecimal `color` without `#`. `description` is optional, limited to 100 characters, and preserved on existing labels when omitted. `state` defaults to `present`; set `state: absent` to explicitly delete a label. Omitted labels are unchanged.
 - `teams`: each item requires an organization team `slug` and repository permission (`pull`, `triage`, `push`, `maintain`, or `admin`). Team access uses the repository owner as the organization; this section is for organization-owned repositories.
 - `autolinks`: each item requires a unique `key_prefix`; present entries require `url_template`. `is_alphanumeric` is optional and preserves omission. Existing matching entries are left alone when equal; conflicting values fail because GitHub provides no update endpoint. `state: absent` explicitly removes a matching autolink; omitted entries remain untouched.
 - `deploy_keys`: each item identifies a public SSH key by its key bytes; present entries require `title` and `read_only`. `state: absent` removes only the matching key. Existing keys with different title or read-only state fail because GitHub provides no update endpoint; undeclared keys are preserved. Never include private-key material.

@@ -5,6 +5,10 @@ repository:
   has_issues: true
   topics:
     - managed
+labels:
+  - name: bug
+    color: b60205
+    description: Something is not working
 actions:
   permissions:
     enabled: true

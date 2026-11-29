@@ -24,6 +24,7 @@ type Settings struct {
 	DeployKeys        []DeployKey        `yaml:"deploy_keys,omitempty"`
 	CustomProperties  CustomProperties   `yaml:"custom_properties,omitempty"`
 	Webhooks          []Webhook          `yaml:"webhooks,omitempty"`
+	Labels            []Label            `yaml:"labels,omitempty"`
 }
 
 // Decode parses one manifest and rejects fields not represented by this schema.
@@ -52,10 +53,13 @@ func (s Settings) Validate() error {
 	if s.Repository == nil && s.Actions == nil && s.Collaborators == nil && len(s.Teams) == 0 &&
 		s.Environments == nil && s.Rulesets == nil && s.Pages == nil &&
 		s.InteractionLimits == nil && len(s.Autolinks) == 0 && len(s.DeployKeys) == 0 &&
-		len(s.CustomProperties) == 0 && len(s.Webhooks) == 0 {
+		len(s.CustomProperties) == 0 && len(s.Webhooks) == 0 && len(s.Labels) == 0 {
 		return fmt.Errorf("settings manifest must configure at least one component")
 	}
 	if err := ValidateAutolinks(s.Autolinks); err != nil {
+		return err
+	}
+	if err := ValidateLabels(s.Labels); err != nil {
 		return err
 	}
 	if err := s.CustomProperties.Validate(); err != nil {

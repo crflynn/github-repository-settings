@@ -3,3 +3,4 @@
 coverage.out
 /.idea/
 /github-repository-settings
+.worktrees/
