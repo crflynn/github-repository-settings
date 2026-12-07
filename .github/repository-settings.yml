@@ -31,3 +31,7 @@ rulesets:
           required_review_thread_resolution: true
       - type: deletion
       - type: non_fast_forward
+labels:
+  - name: stale-exempt
+    color: d4c5f9
+    description: Exclude this pull request and its source branch from stale automation
