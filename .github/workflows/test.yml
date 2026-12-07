@@ -21,7 +21,7 @@ jobs:
       - name: Set up mise
         uses: jdx/mise-action@b44d12e7d0d8ee7461bb893e1b1993500433185b # v5.2.7
         with:
-          version: 2026.10.25
+          version: 2026.12.4
 
       - name: Run tests
         run: mise exec -C . -- go test ./...
