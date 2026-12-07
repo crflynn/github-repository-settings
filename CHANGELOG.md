@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.0](https://github.com/crflynn/github-repository-settings/compare/v0.4.0...v0.5.0) (2026-12-07)
+
+
+### Features
+
+* **rulesets:** support User bypass actors ([#9](https://github.com/crflynn/github-repository-settings/issues/9)) ([bec6f80](https://github.com/crflynn/github-repository-settings/commit/bec6f8079a79e0fd65b7013e3e848b851ed8fda5))
+
 ## [0.4.0](https://github.com/crflynn/github-repository-settings/compare/v0.3.0...v0.4.0) (2026-11-29)
 
 
