@@ -328,7 +328,7 @@ func (s Settings) validateRulesets() error {
 			return fmt.Errorf("rulesets[%d].rules must contain at least one rule", i)
 		}
 		for j, actor := range ruleset.BypassActors {
-			if (actor.ActorID != nil && *actor.ActorID <= 0) || (actor.ActorType != "Integration" && actor.ActorType != "OrganizationAdmin" && actor.ActorType != "RepositoryRole" && actor.ActorType != "Team" && actor.ActorType != "DeployKey") {
+			if (actor.ActorID != nil && *actor.ActorID <= 0) || !oneOf(actor.ActorType, "Integration", "OrganizationAdmin", "RepositoryRole", "Team", "DeployKey", "User") {
 				return fmt.Errorf("rulesets[%d].bypass_actors[%d] has an invalid actor", i, j)
 			}
 			if actor.BypassMode != "always" && actor.BypassMode != "exempt" && actor.BypassMode != "pull_request" && actor.BypassMode != "never" {

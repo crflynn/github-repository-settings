@@ -90,6 +90,10 @@ rulesets:
   - name: protect-default-branch
     target: branch
     enforcement: active
+    bypass_actors:
+      - actor_id: 12345
+        actor_type: User
+        bypass_mode: always
     conditions:
       ref_name:
         include: ["~DEFAULT_BRANCH"]

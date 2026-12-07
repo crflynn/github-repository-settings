@@ -11,6 +11,10 @@ rulesets:
   - name: protect-main
     target: branch
     enforcement: active
+    bypass_actors:
+      - actor_id: 12345
+        actor_type: User
+        bypass_mode: always
     conditions:
       ref_name:
         include: ["~DEFAULT_BRANCH"]
@@ -31,7 +35,10 @@ rulesets:
 	if settings.Repository.Topics == nil || len(*settings.Repository.Topics) != 0 {
 		t.Fatalf("explicit empty topics were not preserved: %#v", settings.Repository.Topics)
 	}
-	if len(settings.Rulesets) != 1 || settings.Rulesets[0].Rules[0].Parameters.RequiredApprovingReviewCount == nil || *settings.Rulesets[0].Rules[0].Parameters.RequiredApprovingReviewCount != 2 {
+	if len(settings.Rulesets) != 1 || len(settings.Rulesets[0].BypassActors) != 1 || settings.Rulesets[0].BypassActors[0].ActorID == nil || *settings.Rulesets[0].BypassActors[0].ActorID != 12345 || settings.Rulesets[0].BypassActors[0].ActorType != "User" {
+		t.Fatalf("User ruleset bypass actor was not decoded: %#v", settings.Rulesets)
+	}
+	if settings.Rulesets[0].Rules[0].Parameters.RequiredApprovingReviewCount == nil || *settings.Rulesets[0].Rules[0].Parameters.RequiredApprovingReviewCount != 2 {
 		t.Fatalf("ruleset was not decoded into typed fields: %#v", settings.Rulesets)
 	}
 }
