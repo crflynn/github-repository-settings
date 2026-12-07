@@ -1,0 +1,57 @@
+{
+  // Renovate config schema: https://docs.renovatebot.com/renovate-schema.json
+  $schema: "https://docs.renovatebot.com/renovate-schema.json",
+
+  // Use recommended defaults, pin GitHub Action digests, and use chore PR titles.
+  extends: [
+    "config:recommended",
+    "helpers:pinGitHubActionDigests",
+    ":semanticCommitTypeAll(chore)",
+  ],
+
+  // Enforce semantic commit messages and PR titles.
+  semanticCommits: "enabled",
+
+  // Mark Renovate PRs as exempt from stale automation.
+  addLabels: ["stale-exempt"],
+
+  // Keep Renovate's dependency dashboard enabled.
+  dependencyDashboard: {
+    enabled: true,
+  },
+
+  // Interpret update schedules as UTC and check for updates on weekends.
+  timezone: "UTC",
+  schedule: ["* * * * 0,6"],
+
+  // Apply shared automerge behavior and group updates by ecosystem.
+  packageRules: [
+    {
+      // Automerge minor and patch updates on weekends when required checks pass.
+      description: "Automerge minor and patch updates on weekends after required checks pass",
+      matchUpdateTypes: ["minor", "patch"],
+      automerge: true,
+      automergeSchedule: ["* * * * 0,6"],
+      // Let Renovate merge during its schedule instead of GitHub auto-merge.
+      platformAutomerge: false,
+    },
+    {
+      // Group Go module minor and patch updates.
+      matchManagers: ["gomod"],
+      matchUpdateTypes: ["minor", "patch"],
+      groupName: "Go dependencies",
+    },
+    {
+      // Group mise tool minor and patch updates.
+      matchManagers: ["mise"],
+      matchUpdateTypes: ["minor", "patch"],
+      groupName: "mise tools",
+    },
+    {
+      // Group GitHub Actions minor and patch updates.
+      matchManagers: ["github-actions"],
+      matchUpdateTypes: ["minor", "patch"],
+      groupName: "GitHub Actions",
+    },
+  ],
+}
