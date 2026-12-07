@@ -97,11 +97,11 @@ autolinks:
 - `rulesets`: supports `branch`, `tag`, and `push` targets; `active`, `disabled`, or `evaluate` enforcement; ref-name conditions; optional-ID `bypass_actors`; and typed rules for branch/tag protection and push restrictions. Branch/tag rules include workflows, code scanning, code coverage, and Copilot code review in addition to the rules below. Push rules restrict file paths/extensions, maximum path length, and maximum file size. Push rules apply only to `push` targets; other rules apply only to `branch` or `tag`. `state: absent` explicitly deletes a named repository ruleset; unlisted rulesets remain untouched.
 - `pages`: `enabled` is required. When enabled, `build_type` is `legacy` or `workflow`; legacy requires `source.branch` and `source.path` (`/` or `/docs`). CNAME, public visibility, and HTTPS enforcement are optional. `enabled: false` explicitly disables Pages.
 
-**Looking up IDs.** `actor_id` and similar `id` fields require numeric GitHub IDs, not usernames or team slugs. Use `gh api /users/LOGIN --jq .id` for a user and `gh api /orgs/ORG/teams/TEAM_SLUG --jq .id` for a team. These IDs are used for environment reviewers, required reviewers, dismissal restrictions, and `Team` ruleset bypass actors.
+**Looking up IDs.** `actor_id` and similar `id` fields require numeric GitHub IDs, not usernames or team slugs. Use `gh api /users/LOGIN --jq .id` for a user and `gh api /orgs/ORG/teams/TEAM_SLUG --jq .id` for a team. These IDs are used for environment reviewers, required reviewers, dismissal restrictions, and ruleset bypass actors.
 
 For an `Integration` bypass actor, use the GitHub App's App ID, not its installation ID. `OrganizationAdmin` does not require an ID; `DeployKey` uses no ID. `RepositoryRole` uses a GitHub-assigned role ID, but the [REST API documentation](https://docs.github.com/en/rest/repos/rules) does not list a complete mapping, so do not guess. To inspect the IDs returned for an existing repository ruleset, run `gh api /repos/OWNER/REPO/rulesets --jq '.[] | select(.name == "RULESET_NAME") | .bypass_actors[] | [.actor_type, (.actor_id // "null")] | @tsv'`.
 
-This action currently accepts `Integration`, `OrganizationAdmin`, `RepositoryRole`, `Team`, and `DeployKey` for `rulesets[].bypass_actors`; it does not yet accept GitHub's `User` bypass actor type.
+This action accepts `Integration`, `OrganizationAdmin`, `RepositoryRole`, `Team`, `DeployKey`, and `User` for `rulesets[].bypass_actors`.
 
 - Branch/tag rules require `conditions.ref_name.include` with at least one entry and an explicit `exclude` list. Push rulesets do not accept `ref_name`. Each ruleset must contain at least one rule.
 
