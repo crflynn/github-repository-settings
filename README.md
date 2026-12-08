@@ -137,3 +137,5 @@ Repository ruleset `rules` map to the corresponding typed go-github rule paramet
 ## Development
 
 Requires mise and Just. Run `mise install` to install the pinned Go and Just versions; `just setup` repeats this when tool versions change. Use `just test`, `just vet`, and `just build` individually, or `just check` for formatting, tests, vet, and build checks. Run `just image` to build the Dockerfile locally. The image workflow verifies `linux/amd64` and `linux/arm64` builds on branches and pull requests, then publishes stable releases to GHCR with version, major, minor, and `latest` tags.
+Pull requests are labeled through `.github/workflows/labeler.yml`: `fix/`, `bugfix/`, and `hotfix/` branch segments add `bug`; `feat/` and `feature/` segments add `enhancement`; Markdown changes add `documentation`.
+The labeler uses `pull_request_target` to support fork pull requests and does not check out or execute pull request code. If repository Actions policy blocks that event, allowlist `.github/workflows/labeler.yml`.

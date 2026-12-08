@@ -1,0 +1,11 @@
+bug:
+  - head-branch:
+      - '(^|/)(bug|bugfix|fix|hotfix)(-|/|$)'
+enhancement:
+  - head-branch:
+      - '(^|/)(feat|feature)(-|/|$)'
+documentation:
+  - changed-files:
+      - any-glob-to-any-file:
+          - '**/*.md'
+          - 'docs/**'
