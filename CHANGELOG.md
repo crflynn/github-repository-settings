@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.1](https://github.com/crflynn/github-repository-settings/compare/v0.5.0...v0.5.1) (2026-12-08)
+
+
+### Bug Fixes
+
+* **settings:** remove release environment ([#16](https://github.com/crflynn/github-repository-settings/issues/16)) ([1351a63](https://github.com/crflynn/github-repository-settings/commit/1351a63f273bb1e89cead13a817bc0bc9516fe0c))
+
 ## [0.5.0](https://github.com/crflynn/github-repository-settings/compare/v0.4.0...v0.5.0) (2026-12-07)
 
 
