@@ -5,11 +5,13 @@ on:
     types: [opened, reopened, synchronize]
     paths:
       - .github/repository-settings.yml
+      - .github/workflows/apply-settings.yml
   push:
     branches:
       - main
     paths:
       - .github/repository-settings.yml
+      - .github/workflows/apply-settings.yml
   workflow_dispatch:
 
 permissions:
